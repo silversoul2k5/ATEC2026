@@ -1,0 +1,14 @@
+# ATEC 2026 — Task E (Tabletop Manipulation) Requirements
+# Hardware target: RTX 3080 16GB, i7, 16GB RAM
+
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+h5py>=3.9.0
+opencv-python>=4.8.0
+tqdm>=4.66.0
+pyyaml>=6.0.1
+gymnasium>=0.29.0
+
+# Optional — faster training
+tensorboard>=2.14.0

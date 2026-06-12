@@ -1,7 +1,9 @@
-# Created by skywoodsz on 2026/02/07.
+#Created by skywoodsz on 2026/02/07.
 
 import argparse
-import os
+#import os
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import time
 import json
 
@@ -57,6 +59,7 @@ from atec_rl_lab.tasks.task_base.action_base import apply_safe_action_spec
 
 from demo.solution import AlgSolution
 solution = AlgSolution()
+solution._env_ref = None   # will be set after env creation
 
 def play() -> tuple[float, float]:
     if args_cli.task is None:
@@ -73,14 +76,17 @@ def play() -> tuple[float, float]:
         use_fabric=not args_cli.disable_fabric
     )
 
-    # TODO: simulate getting action spec from jason string (e.g. from a file or network)
-    # action_spec = solution.get_action_spec() if hasattr(solution, "get_action_spec") else None
-    # action_spec_json = json.dumps(action_spec)
+    # Get action spec from solution (None means use ATEC defaults)
+    action_spec = solution.get_action_spec() if hasattr(solution, "get_action_spec") else None
+    action_spec_json = json.dumps(action_spec) if action_spec is not None else None
 
-    # New Feature: apply safe action spec to env config (e.g. for scaling/clipping actions from your solution)
+    # Apply safe action spec to env config
     env_cfg = apply_safe_action_spec(env_cfg, action_spec_json)
-    
+
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
+    if hasattr(solution, '_runner') and solution._runner is not None:
+        solution._runner._env = env
+    solution._pending_env = env
 
     # Convert MARL -> single agent if needed (kept from your original script)
     if isinstance(env.unwrapped, DirectMARLEnv):

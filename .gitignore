@@ -1,4 +1,5 @@
 atec_robot_model
+*.zip
 .vscode
 .idea
 video
@@ -74,10 +75,14 @@ _build
 # Tests
 tests/
 
+# Checkpoints, Weights, and Datasets
+**/*.ckpt
+**/*.h5
+**/*.pt
+
 # Docker history
 .isaac-lab-docker-history
 
 # TacSL sensor
 **/tactile_record/*
 **/gelsight_r15_data/*
-
